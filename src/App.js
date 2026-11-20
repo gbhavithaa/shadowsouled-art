@@ -14,6 +14,10 @@ function AppContent() {
   const [showStatement, setShowStatement] = useState(true);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  useEffect(() => {
     const timer = window.setTimeout(() => setShowStatement(false), 3200);
     return () => window.clearTimeout(timer);
   }, []);
